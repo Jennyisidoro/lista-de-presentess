@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chá de Casa Nova - Jenny & Wiliam</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; margin: 0; background: #fff0f5; }
+    header { background: linear-gradient(135deg, #ff9eb5, #ffc1cc); padding: 30px; text-align: center; color: #fff; }
+    header h1 { margin: 0; font-size: 28px; }
+    header p { margin-top: 10px; }
+    .container { padding: 20px; max-width: 900px; margin: auto; }
+    .intro { text-align: center; margin-bottom: 25px; color: #555; }
+    .category { margin-bottom: 25px; }
+    .category h2 { color: #ff6f91; border-bottom: 2px solid #ffc1cc; }
+    ul { list-style: none; padding: 0; }
+    li { background: white; margin: 8px 0; padding: 12px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    .actions { display: flex; gap: 8px; margin-top: 8px; }
+    button, a.inspo { background: #ff6f91; color: white; border: none; padding: 8px 12px; border-radius: 20px; cursor: pointer; text-decoration: none; font-size: 12px; }
+    button.selected { background: #ccc; }
+    .rsvp { text-align: center; margin-top: 30px; }
+    .rsvp a { background: #ff6f91; color: white; padding: 12px 20px; border-radius: 25px; text-decoration: none; font-weight: bold; }
+    footer { text-align: center; padding: 20px; font-size: 14px; color: #777; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Chá de Casa Nova 🎁</h1>
+  <p>Jenny & Wiliam 💕</p>
+  <p>📅 09/05/2026 | ⏰ 15h</p>
+  <p>📍 R. Antônio Pompeu de Camargo, nº 58 - Jardim Ipê</p>
+</header>
+
+<div class="container">
+
+  <div class="intro">
+    Estamos muito felizes com essa nova fase! 🏡✨<br>
+    Escolha um presente e, se quiser, veja inspirações 💖
+  </div>
+
+  <div class="category">
+    <h2>Cozinha</h2>
+    <ul>
+      <li>Jogo de panelas
+        <div class="actions">
+          <button onclick="toggle(this,'panelas')">Escolher</button>
+          <a class="inspo" href="https://www.pinterest.com/search/pins/?q=jogo%20de%20panelas%20simples" target="_blank">Ver inspiração</a>
+        </div>
+      </li>
+      <li>Frigideira antiaderente
+        <div class="actions">
+          <button onclick="toggle(this,'frigideira')">Escolher</button>
+          <a class="inspo" href="https://www.pinterest.com/search/pins/?q=frigideira%20antiaderente" target="_blank">Ver inspiração</a>
+        </div>
+      </li>
+      <li>Assadeiras
+        <div class="actions">
+          <button onclick="toggle(this,'assadeiras')">Escolher</button>
+          <a class="inspo" href="https://www.pinterest.com/search/pins/?q=assadeiras" target="_blank">Ver inspiração</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="category">
+    <h2>Organização</h2>
+    <ul>
+      <li>Cabides
+        <div class="actions">
+          <button onclick="toggle(this,'cabides')">Escolher</button>
+          <a class="inspo" href="https://www.pinterest.com/search/pins/?q=cabides" target="_blank">Ver inspiração</a>
+        </div>
+      </li>
+      <li>Cesto de roupas
+        <div class="actions">
+          <button onclick="toggle(this,'cesto')">Escolher</button>
+          <a class="inspo" href="https://www.pinterest.com/search/pins/?q=cesto%20de%20roupa" target="_blank">Ver inspiração</a>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="rsvp">
+    <p>Confirme sua presença 💬</p>
+    <a href="https://wa.me/5511948707857">Confirmar no WhatsApp</a>
+  </div>
+
+</div>
+
+<footer>
+  <p>Com carinho 💖 Obrigado por fazer parte desse momento especial!</p>
+</footer>
+
+<script>
+  function toggle(btn, item) {
+    let selected = localStorage.getItem(item);
+    if (selected) {
+      localStorage.removeItem(item);
+      btn.classList.remove('selected');
+      btn.innerText = 'Escolher';
+    } else {
+      localStorage.setItem(item, true);
+      btn.classList.add('selected');
+      btn.innerText = 'Selecionado';
+    }
+  }
+
+  window.onload = function() {
+    document.querySelectorAll('button').forEach(btn => {
+      let item = btn.getAttribute('onclick').match(/'(.*?)'/)[1];
+      if (localStorage.getItem(item)) {
+        btn.classList.add('selected');
+        btn.innerText = 'Selecionado';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
